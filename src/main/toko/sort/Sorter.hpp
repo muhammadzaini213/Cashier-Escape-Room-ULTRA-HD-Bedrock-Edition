@@ -35,7 +35,7 @@ public:
         for (std::size_t i = 1; i < a.size(); ++i) {
             T key = a[i];
             long long j = static_cast<long long>(i) - 1;
-            while (j > 0 && c(a[static_cast<std::size_t>(j)], key) > 0) {
+            while (j >= 0 && c(a[static_cast<std::size_t>(j)], key) > 0) {
                 a[static_cast<std::size_t>(j + 1)] = a[static_cast<std::size_t>(j)];
                 --j;
             }
