@@ -50,7 +50,7 @@ public:
     std::vector<T> toArray() const { return std::vector<T>(data.begin(), data.end() - 1); }
 
     void pushAll(std::initializer_list<T> values) {
-        for (auto it = values.end(); it != values.begin();) { --it; push(*it); }
+        for (const T& v : values) push(v);
     }
 
     T peekAt(int depth) const {
