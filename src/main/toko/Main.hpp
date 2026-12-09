@@ -68,6 +68,7 @@ public:
         Cart cart(catalog);
         OrderQueue orders;
 
+        std::setlocale(LC_ALL, "C");
         std::string line;
         while (true) {
             out << "\n=== KASIR TOKO ===\n";
