@@ -82,7 +82,7 @@ public:
         Node* prev = nullptr;
         for (Node* n = table.at(static_cast<std::size_t>(i)); n != nullptr; prev = n, n = n->next) {
             if (n->key == key) {
-                if (prev == nullptr) table.at(static_cast<std::size_t>(i)) = n->next;
+                if (prev == nullptr) { table.at(static_cast<std::size_t>(i)) = n->next; --sz; }
                 else prev->next = nullptr;
                 std::optional<V> old = n->value;
                 delete n;
