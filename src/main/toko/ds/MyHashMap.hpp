@@ -37,7 +37,7 @@ class MyHashMap {
     }
 
 public:
-    MyHashMap() : table(4, nullptr) {}
+    MyHashMap() : table(256, nullptr) {}
     ~MyHashMap() { freeAll(); }
     MyHashMap(const MyHashMap&) = delete;
     MyHashMap& operator=(const MyHashMap&) = delete;
