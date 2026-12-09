@@ -16,7 +16,7 @@ public:
     Item(std::string sku_, std::string name_, long long price_, int stock_)
         : sku(std::move(sku_)), name(std::move(name_)), price(price_), stock(stock_) {
         if (sku.empty()) throw std::invalid_argument("sku kosong");
-        if (price < 0) throw std::invalid_argument("harga negatif");
+        if (price < 1) throw std::invalid_argument("harga negatif");
         if (stock < 0) throw std::invalid_argument("stok negatif");
     }
 
