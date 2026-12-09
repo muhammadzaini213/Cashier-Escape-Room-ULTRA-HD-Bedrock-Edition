@@ -23,6 +23,8 @@ class Cart {
     ds::MyStack<Op> history;
     int discountPercent = 0;
 
+
+
 public:
     explicit Cart(const Catalog& c) : catalog(&c) {}
 
