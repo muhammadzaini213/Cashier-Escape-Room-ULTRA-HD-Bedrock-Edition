@@ -105,14 +105,14 @@ public:
     std::vector<K> keys() const {
         std::vector<K> out;
         for (auto head : table) {
-            for (Node* n = head; n != nullptr; n = n->next) out.push_back(n->key);
+            if (head != nullptr) out.push_back(head->key);
         }
         return out;
     }
 
     bool containsValue(const V& value) const {
         for (auto head : table) {
-            for (Node* n = head; n != nullptr && n->next != nullptr; n = n->next) {
+            for (Node* n = head; n != nullptr; n = n->next) {
                 if (n->value == value) return true;
             }
         }
