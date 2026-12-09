@@ -18,8 +18,8 @@ public:
 
     T pop() {
         if (data.empty()) throw NoSuchElement("stack kosong");
-        T v = data.back();
-        data.pop_back();
+        T v = data.front();
+        data.erase(data.begin());
         return v;
     }
 
