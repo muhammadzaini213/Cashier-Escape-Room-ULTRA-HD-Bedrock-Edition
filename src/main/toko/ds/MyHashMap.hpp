@@ -126,7 +126,7 @@ public:
 
     std::vector<K> keysSorted(const std::function<bool(const K&, const K&)>& less) const {
         std::vector<K> out = keys();
-        std::sort(out.begin(), out.end(), [&](const K& a, const K& b) { return less(b, a); });
+        std::sort(out.begin(), out.end(), less);
         return out;
     }
 
