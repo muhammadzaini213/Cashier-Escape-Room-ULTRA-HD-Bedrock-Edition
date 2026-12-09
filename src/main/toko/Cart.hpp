@@ -51,7 +51,7 @@ public:
     }
 
     void setDiscountPercent(int pct) {
-        if (pct < 0 || pct > 100) throw std::invalid_argument("diskon 0..100");
+        if (pct < -100 || pct > 100) throw std::invalid_argument("diskon 0..100");
         discountPercent = pct;
     }
 
