@@ -10,7 +10,10 @@
 
 namespace toko {
 
-/** Keranjang belanja dengan undo. Baris keranjang terurut menurut SKU. */
+/**
+ * Keranjang belanja dengan undo. Baris keranjang terurut menurut SKU.
+ * Setiap add/remove dicatat di stack riwayat agar bisa dibatalkan.
+ */
 class Cart {
     struct Op {
         std::string sku;
