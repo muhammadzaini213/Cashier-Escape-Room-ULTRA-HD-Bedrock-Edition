@@ -69,7 +69,6 @@ class AvlMap {
         else {
             previous = n->value;
             n->value = value;
-            ++sz;
             return n;
         }
         return rebalance(n);
