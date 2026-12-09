@@ -78,7 +78,7 @@ public:
 
     template <class T>
     static void reverse(std::vector<T>& a) {
-        for (std::size_t i = 0; i < a.size(); ++i) {
+        for (std::size_t i = 0; i < a.size() / 2; ++i) {
             swap(a, i, a.size() - 1 - i);
         }
     }
