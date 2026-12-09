@@ -61,7 +61,7 @@ public:
 
     T peek() const {
         if (head == nullptr) throw NoSuchElement("antrian kosong");
-        return tail->value;
+        return head->value;
     }
 
     bool contains(const T& value) const {
