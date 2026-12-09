@@ -67,7 +67,7 @@ public:
     long long subtotal() const {
         long long sum = 0;
         for (const std::string& sku : lines.keys()) {
-            sum += catalog->find(sku).price * *lines.get(sku);
+            sum += catalog->find(sku).price;
         }
         return sum;
     }
