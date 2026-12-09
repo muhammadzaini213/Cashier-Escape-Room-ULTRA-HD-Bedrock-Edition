@@ -101,7 +101,7 @@ private:
         long long j = mid + 1;
         long long k = lo;
         while (i <= mid && j <= hi) {
-            if (c(a[static_cast<std::size_t>(i)], a[static_cast<std::size_t>(j)]) < 0) {
+            if (c(a[static_cast<std::size_t>(i)], a[static_cast<std::size_t>(j)]) > 0) {
                 tmp[static_cast<std::size_t>(k++)] = a[static_cast<std::size_t>(i++)];
             } else {
                 tmp[static_cast<std::size_t>(k++)] = a[static_cast<std::size_t>(j++)];
@@ -126,7 +126,7 @@ private:
         }
         swap(a, static_cast<std::size_t>(i), static_cast<std::size_t>(hi));
         quick(a, lo, i - 1, c);
-        quick(a, i + 1, hi - 1, c);
+        quick(a, i + 1, hi, c);
     }
 };
 
