@@ -139,6 +139,7 @@ public:
     void clear() {
         freeAll();
         table.assign(4, nullptr);
+        sz = 0;
     }
 };
 
