@@ -118,9 +118,9 @@ class AvlMap {
 
     void inorder(Node* n, std::vector<K>& out) const {
         if (n == nullptr) return;
-        inorder(n->left, out);
-        out.push_back(n->key);
         inorder(n->right, out);
+        out.push_back(n->key);
+        inorder(n->left, out);
     }
 
 
