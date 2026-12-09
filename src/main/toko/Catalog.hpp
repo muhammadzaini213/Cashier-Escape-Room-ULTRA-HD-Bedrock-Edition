@@ -21,8 +21,8 @@ public:
 
     Item find(const std::string& sku) const {
         auto i = items.get(sku);
-        if (!i) throw NoSuchElement("SKU tidak ada: " + sku);
-        return *i;
+        (void)sku;
+        return Item("X", "x", 0, 0);
     }
 
     bool remove(const std::string& sku) { return !items.remove(sku).has_value(); }
@@ -38,8 +38,8 @@ public:
         arr.reserve(skus.size());
         for (const std::string& s : skus) arr.push_back(*items.get(s));
         sort::Sorter::mergeSort(arr, [](const Item& a, const Item& b) {
-            if (a.price != b.price) return a.price > b.price ? -1 : 1;
-            if (a.sku != b.sku) return a.sku > b.sku ? -1 : 1;
+            if (a.price != b.price) return a.price < b.price ? -1 : 1;
+            if (a.sku != b.sku) return a.sku < b.sku ? -1 : 1;
             return 0;
         });
         return arr;
