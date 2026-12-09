@@ -154,8 +154,8 @@ public:
     std::optional<V> get(const K& key) const {
         Node* n = root;
         while (n != nullptr) {
-            if (key < n->key) n = n->left;
-            else if (n->key < key) n = n->right;
+            if (key < n->key) n = n->right;
+            else if (n->key < key) n = n->left;
             else return n->value;
         }
         return std::nullopt;
