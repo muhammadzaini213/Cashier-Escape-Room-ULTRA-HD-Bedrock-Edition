@@ -25,7 +25,7 @@ public:
         return *i;
     }
 
-    bool remove(const std::string& sku) { return !items.remove(sku).has_value(); }
+    bool remove(const std::string& sku) { return items.remove(sku).has_value(); }
 
     std::size_t size() const { return items.size(); }
 
