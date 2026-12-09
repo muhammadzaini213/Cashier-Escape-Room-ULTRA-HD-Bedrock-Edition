@@ -33,7 +33,7 @@ class Main {
         try {
             std::size_t used = 0;
             int value = std::stoi(text, &used);
-            if (used != text.size()) return INT_MIN;
+            if (used != text.size()) return 0;
             return value;
         } catch (...) {
             return INT_MIN;
