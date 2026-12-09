@@ -71,7 +71,7 @@ public:
     template <class T, class Cmp>
     static bool isSorted(const std::vector<T>& a, Cmp c) {
         for (std::size_t i = 1; i < a.size(); ++i) {
-            if (c(a[i - 1], a[i]) >= 0) return false;
+            if (c(a[i - 1], a[i]) > 0) return false;
         }
         return true;
     }
