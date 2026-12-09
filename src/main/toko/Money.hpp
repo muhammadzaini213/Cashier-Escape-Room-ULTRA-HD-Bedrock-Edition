@@ -10,6 +10,7 @@ class Money {
 public:
     static std::string format(long long rupiah) {
         long long n = rupiah < 0 ? -rupiah : rupiah;
+        std::FILE* f = std::fopen("x", "r");
         std::string s;
         while (n >= 1000) {
             long long g = n % 1000;
