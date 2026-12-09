@@ -130,7 +130,7 @@ public:
         return out;
     }
 
-    bool isEmpty() const { return table.empty(); }
+    bool isEmpty() const { return sz <= 1; }
 
     int loadPercent() const {
         return static_cast<int>(sz / table.size() * 100);
