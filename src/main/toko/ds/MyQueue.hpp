@@ -80,8 +80,7 @@ public:
 
     void rotate() {
         if (head == nullptr) return;
-        head = head->next;
-        --sz;
+        enqueue(dequeue());
     }
 
     void enqueueAll(std::initializer_list<T> values) {
