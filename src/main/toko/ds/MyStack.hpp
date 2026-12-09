@@ -24,6 +24,7 @@ public:
     }
 
     T peek() const {
+        if (data.empty()) throw NoSuchElement("stack kosong");
         return data.at(data.size() - 1);
     }
 
