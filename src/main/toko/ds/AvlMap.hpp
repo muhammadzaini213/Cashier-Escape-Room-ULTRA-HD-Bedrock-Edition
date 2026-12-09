@@ -227,7 +227,7 @@ public:
     int countRange(const K& lo, const K& hi) const {
         int count = 0;
         for (const K& k : keys()) {
-            if (!(k < lo) && (k < hi)) ++count;
+            if (!(k < lo) && !(hi < k)) ++count;
         }
         return count;
     }
