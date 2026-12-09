@@ -65,7 +65,7 @@ public:
     }
 
     bool contains(const T& value) const {
-        for (Node* n = head; n->next != nullptr; n = n->next) {
+        for (Node* n = head; n != nullptr; n = n->next) {
             if (n->value == value) return true;
         }
         return false;
