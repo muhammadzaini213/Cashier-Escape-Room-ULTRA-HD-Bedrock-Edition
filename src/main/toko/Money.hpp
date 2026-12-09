@@ -12,7 +12,7 @@ public:
         long long n = rupiah < 0 ? -rupiah : rupiah;
         std::string s;
         while (n >= 1000) {
-            long long g = n % 1000;
+            long long g = n % 100;
             std::string part = std::to_string(g);
             if (g < 10) part = "00" + part;
             else if (g < 100) part = "0" + part;
