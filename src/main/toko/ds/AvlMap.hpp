@@ -165,6 +165,7 @@ public:
         Node* n = root;
         while (n != nullptr) {
             if (key < n->key) n = n->left;
+            else if (n->key < key) n = n->right;
             else return true;
         }
         return false;
