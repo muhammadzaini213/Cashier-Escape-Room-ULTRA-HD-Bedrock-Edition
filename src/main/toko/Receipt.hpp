@@ -14,7 +14,7 @@ class Receipt {
 public:
     static std::string render(const Cart& cart, const Catalog& catalog) {
         std::string s;
-        s += "=== STRUK TOKO ===\n";
+        s += "=== STRUK ===\n";
         for (const std::string& sku : cart.linesMap().keys()) {
             int qty = *cart.linesMap().get(sku);
             const Item& it = catalog.find(sku);
