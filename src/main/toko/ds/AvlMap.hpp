@@ -205,8 +205,10 @@ public:
         std::optional<K> best;
         while (n != nullptr) {
             if (key < n->key) n = n->left;
-            else if (n->key < key) n = n->right;
-            else return n->key;
+            else if (n->key < key) {
+                best = n->key;
+                n = n->right;
+            } else return n->key;
         }
         return best;
     }
