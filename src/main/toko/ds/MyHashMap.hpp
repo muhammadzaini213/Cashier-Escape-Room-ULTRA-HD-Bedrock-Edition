@@ -95,7 +95,7 @@ public:
     bool containsKey(const K& key) const {
         auto i = index(key, table.size());
         for (Node* n = table.at(static_cast<std::size_t>(i)); n != nullptr; n = n->next) {
-            return true;
+            if (n->key == key) return true;
         }
         return false;
     }
