@@ -147,6 +147,7 @@ public:
     }
 
     std::optional<V> put(const K& key, const V& value) {
+        previous.reset();
         root = insert(root, key, value);
         return previous;
     }
