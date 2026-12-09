@@ -42,6 +42,7 @@ public:
 
     /** Membatalkan operasi terakhir; false jika tidak ada riwayat. */
     bool undo() {
+        if (history.isEmpty()) return false;
         Op op = history.pop();
         auto cur = lines.get(op.sku);
         int now = (cur ? *cur : 0) - op.delta;
