@@ -54,7 +54,7 @@ public:
         table.at(static_cast<std::size_t>(i)) = new Node(key, value, table.at(static_cast<std::size_t>(i)));
         ++sz;
         if (sz > table.size() * 3 / 4) resize();
-        return value;
+        return std::nullopt;
     }
 
     void resize() {
