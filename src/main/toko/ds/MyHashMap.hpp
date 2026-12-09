@@ -60,10 +60,13 @@ public:
     void resize() {
         std::vector<Node*> bigger(table.size() * 2, nullptr);
         for (auto head : table) {
-            if (head != nullptr) {
-                auto i = index(head->key, bigger.size());
-                head->next = bigger.at(static_cast<std::size_t>(i));
-                bigger.at(static_cast<std::size_t>(i)) = head;
+            Node* n = head;
+            while (n != nullptr) {
+                Node* next = n->next;
+                auto i = index(n->key, bigger.size());
+                n->next = bigger.at(static_cast<std::size_t>(i));
+                bigger.at(static_cast<std::size_t>(i)) = n;
+                n = next;
             }
         }
         table.swap(bigger);
