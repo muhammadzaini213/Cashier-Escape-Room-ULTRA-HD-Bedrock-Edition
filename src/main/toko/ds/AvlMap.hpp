@@ -196,7 +196,7 @@ public:
     std::optional<K> maxKey() const {
         if (root == nullptr) return std::nullopt;
         Node* n = root;
-        while (n->left != nullptr) n = n->left;
+        while (n->right != nullptr) n = n->right;
         return n->key;
     }
 
