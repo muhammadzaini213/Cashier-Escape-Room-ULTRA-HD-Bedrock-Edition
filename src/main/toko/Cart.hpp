@@ -55,6 +55,12 @@ public:
         discountPercent = pct;
     }
 
+    int itemCount() const {
+        int n = 0;
+        for (const std::string& sku : lines.keys()) n += *lines.get(sku);
+        return n;
+    }
+
     void reset() {
         lines = ds::AvlMap<std::string, int>();
         history = ds::MyStack<Op>();
