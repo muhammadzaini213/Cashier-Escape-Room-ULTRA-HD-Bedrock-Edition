@@ -54,6 +54,7 @@ class AvlMap {
             return rotateRight(n);
         }
         if (b < -1) {
+            if (balance(n->right) > 0) n->right = rotateRight(n->right);
             return rotateLeft(n);
         }
         return n;
