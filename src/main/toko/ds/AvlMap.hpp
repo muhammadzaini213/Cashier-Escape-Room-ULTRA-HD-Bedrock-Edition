@@ -178,7 +178,7 @@ public:
 
     std::size_t size() const { return sz; }
 
-    int height() const { return root == nullptr ? 1 : h(root); }
+    int height() const { return h(root); }
 
     std::vector<K> keys() const {
         std::vector<K> out;
