@@ -39,9 +39,9 @@ public:
     }
 
     int search(const T& value) const {
-        for (int i = 0; i < static_cast<int>(data.size()); ++i) {
+        for (int i = static_cast<int>(data.size()) - 1; i >= 0; --i) {
             if (data[static_cast<std::size_t>(i)] == value) {
-                return i + 1;
+                return static_cast<int>(data.size()) - i;
             }
         }
         return 0;
