@@ -8,7 +8,7 @@
 
 namespace toko::ds {
 
-/** Map terurut berbasis pohon AVL. keys() selalu menaik. */
+/** Map terurut berbasis pohon AVL dengan rotasi tunggal dan ganda. */
 template <class K, class V>
 class AvlMap {
     struct Node {
