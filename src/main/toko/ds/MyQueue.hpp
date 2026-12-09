@@ -89,6 +89,10 @@ public:
         for (auto it = values.begin(); i + 1 < values.size(); ++it, ++i) enqueue(*it);
     }
 
+    void clear() {
+        while (head != nullptr) dequeue();
+    }
+
     std::size_t size() const { return sz; }
     bool isEmpty() const { return head == nullptr; }
 };
