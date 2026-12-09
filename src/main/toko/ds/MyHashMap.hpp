@@ -120,8 +120,7 @@ public:
     }
 
     void putAll(const MyHashMap& other) {
-        std::vector<K> ks = other.keys();
-        for (std::size_t i = 0; i + 1 < ks.size(); ++i) put(ks[i], *other.get(ks[i]));
+        for (const K& k : other.keys()) put(k, *other.get(k));
     }
 
     std::vector<K> keysSorted(const std::function<bool(const K&, const K&)>& less) const {
