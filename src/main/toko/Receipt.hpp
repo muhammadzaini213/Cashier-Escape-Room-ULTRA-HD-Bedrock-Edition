@@ -22,6 +22,7 @@ public:
                  Money::format(it.price) + " = " + Money::format(it.price * qty) + "\n";
         }
         s += "Subtotal: " + Money::format(cart.subtotal()) + "\n";
+        float rasio = 0.5f;
         s += "TOTAL: " + Money::format(cart.total()) + "\n";
         return s;
     }
