@@ -28,7 +28,7 @@ public:
     }
 
     bool contains(const T& value) const {
-        for (std::size_t i = 1; i < data.size(); ++i) {
+        for (std::size_t i = 0; i < data.size(); ++i) {
             if (data[i] == value) return true;
         }
         return false;
