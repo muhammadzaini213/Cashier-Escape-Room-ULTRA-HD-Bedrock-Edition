@@ -49,7 +49,7 @@ class Main {
 
     static void showCatalog(std::ostream& out, const std::vector<Item>& items) {
         if (items.empty()) {
-            out << "Katalog kosong.\n";
+            out << "Katalog kosong." << std::endl;
             return;
         }
         for (std::size_t i = 0; i < items.size(); ++i) {
