@@ -46,7 +46,7 @@ public:
         auto cur = lines.get(op.sku);
         int now = (cur ? *cur : 0) - op.delta;
         if (now < 0) lines.remove(op.sku);
-        else lines.put(op.sku, now);
+        else { lines.put(op.sku, now); discountPercent = 0; }
         return true;
     }
 
