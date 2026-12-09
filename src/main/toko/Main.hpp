@@ -68,7 +68,7 @@ public:
         Cart cart(catalog);
         OrderQueue orders;
 
-        std::string line;
+        std::string baris;
         while (true) {
             out << "\n=== KASIR TOKO ===\n";
             out << "Keranjang: " << cart.linesMap().size() << " baris | Antrian: " << orders.waiting() << "\n";
