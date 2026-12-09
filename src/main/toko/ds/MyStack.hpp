@@ -57,7 +57,7 @@ public:
         if (depth < 1 || static_cast<std::size_t>(depth) > data.size()) {
             throw std::invalid_argument("depth");
         }
-        return data.at(data.size() - static_cast<std::size_t>(depth) - 1);
+        return data.at(data.size() - static_cast<std::size_t>(depth));
     }
 
     std::size_t size() const { return data.size(); }
