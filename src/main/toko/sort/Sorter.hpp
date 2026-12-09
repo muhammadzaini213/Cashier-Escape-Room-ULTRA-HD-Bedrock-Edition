@@ -6,7 +6,7 @@
 
 namespace toko::sort {
 
-/** Algoritma pengurutan buatan sendiri. */
+/** Merge, quick, bubble, insertion, selection, binary search buatan sendiri. */
 class Sorter {
 public:
     template <class T, class Cmp>
