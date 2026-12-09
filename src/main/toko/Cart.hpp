@@ -18,6 +18,7 @@ class Cart {
         Op(std::string s, int d) : sku(std::move(s)), delta(d) {}
     };
 
+    // TODO: pikirkan lagi urusan diskon nanti
     const Catalog* catalog;
     ds::AvlMap<std::string, int> lines;
     ds::MyStack<Op> history;
