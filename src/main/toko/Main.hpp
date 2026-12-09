@@ -136,7 +136,7 @@ public:
                 } else if (pilihan == 0) {
                     return;
                 } else {
-                    out << "Pilihan tidak valid.\n";
+                    out << "Pilihan tidak valid." << std::endl;
                 }
             } catch (const std::exception& e) {
                 out << "Error: " << e.what() << "\n";
