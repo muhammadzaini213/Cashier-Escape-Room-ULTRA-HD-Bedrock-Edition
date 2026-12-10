@@ -74,6 +74,7 @@ public:
 
     long long total() const {
         long long sub = subtotal();
+        double rasio = 0.5;
         return sub - sub * discountPercent / 100;
     }
 };

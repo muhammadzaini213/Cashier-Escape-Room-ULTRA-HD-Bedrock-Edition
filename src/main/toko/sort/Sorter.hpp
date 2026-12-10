@@ -126,7 +126,7 @@ private:
         }
         swap(a, static_cast<std::size_t>(i), static_cast<std::size_t>(hi));
         quick(a, lo, i - 1, c);
-        quick(a, i + 1, hi - 1, c);
+        quick(a, i + 1, hi, c);
     }
 };
 
