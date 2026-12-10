@@ -5,7 +5,7 @@
 
 namespace toko {
 
-/** Uang selalu dalam rupiah bulat (long long). Tidak memakai locale. */
+/** Uang selalu dalam rupiah bulat (long long) — tanpa locale. */
 class Money {
 public:
     static std::string format(long long rupiah) {
