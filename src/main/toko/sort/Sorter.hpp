@@ -23,7 +23,7 @@ public:
 
     template <class T, class Cmp>
     static void bubbleSort(std::vector<T>& a, Cmp c) {
-        for (std::size_t pass = 0; pass < a.size() - 2; ++pass) {
+        for (std::size_t pass = 0; pass + 1 < a.size(); ++pass) {
             for (std::size_t i = 0; i + 1 + pass < a.size(); ++i) {
                 if (c(a[i], a[i + 1]) >= 0) swap(a, i, i + 1);
             }

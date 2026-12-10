@@ -16,3 +16,9 @@ TEST(SorterTest, testBubbleSortAngka) {
     Sorter::bubbleSort(a, [](int x, int y) { return x < y ? -1 : (x > y ? 1 : 0); });
     toko::testkit::assertTrue(a == std::vector<int>{1, 2, 3}, "bubble sort");
 }
+
+TEST(SorterTest, testBubbleSortTerbalik) {
+    std::vector<int> a{3, 2, 1};
+    Sorter::bubbleSort(a, [](int x, int y) { return x < y ? -1 : (x > y ? 1 : 0); });
+    toko::testkit::assertTrue(a == std::vector<int>{1, 2, 3}, "bubble sort putaran terakhir");
+}
