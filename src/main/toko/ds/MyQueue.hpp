@@ -74,7 +74,7 @@ public:
     std::vector<T> toArray() const {
         std::vector<T> out;
         out.reserve(sz);
-        for (Node* n = head; n->next != nullptr; n = n->next) out.push_back(n->value);
+        for (Node* n = head; n != nullptr; n = n->next) out.push_back(n->value);
         return out;
     }
 
