@@ -71,7 +71,8 @@ public:
         std::string line;
         while (true) {
             out << "\n=== KASIR TOKO ===\n";
-            out << "Keranjang: " << cart.linesMap().size() << " baris | Antrian: " << orders.waiting() << "\n";
+            out << "Keranjang: " << cart.linesMap().size() << " baris | Total: "
+                << Money::format(cart.total()) << " | Antrian: " << orders.waiting() << "\n";
             out << "1. Lihat katalog\n2. Tambah barang ke keranjang\n3. Hapus barang dari keranjang\n";
             out << "4. Undo\n5. Atur diskon\n6. Lihat struk\n7. Checkout\n8. Layani antrian\n0. Keluar\n";
             if (!ask(in, out, "Pilih: ", line)) return;

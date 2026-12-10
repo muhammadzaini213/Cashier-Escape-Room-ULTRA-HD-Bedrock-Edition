@@ -24,3 +24,10 @@ TEST(MainMenuTest, testPilihanTidakValid) {
 }
 
 TEST(MainMenuTest, testInputHabisTanpaCrash) { jalankan(""); }
+
+TEST(MainMenuTest, testMenuMenampilkanTotalKeranjang) {
+    std::string out = jalankan("2\n1\n1\n0\n");
+    toko::testkit::assertTrue(
+        out.find("Keranjang: 1 baris | Total: Rp") != std::string::npos,
+        "menu harus menampilkan total harga keranjang");
+}
