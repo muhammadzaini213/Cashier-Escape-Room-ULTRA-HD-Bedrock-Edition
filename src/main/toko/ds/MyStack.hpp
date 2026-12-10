@@ -35,7 +35,7 @@ public:
     }
 
     void clear() {
-        while (data.size() > 1) pop();
+        while (!data.empty()) pop();
     }
 
     int search(const T& value) const {
