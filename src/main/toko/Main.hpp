@@ -27,6 +27,27 @@ class Main {
         return s.substr(lo, hi - lo);
     }
 
+    static std::string toLower(std::string s) {
+        for (char& ch : s) {
+            ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+        }
+        return s;
+    }
+
+    static void showHelp(std::ostream& out) {
+        out << "=== BANTUAN MENU ===\n";
+        out << "1. Lihat katalog       - Tampilkan daftar barang urut harga\n";
+        out << "2. Tambah barang       - Tambah barang ke keranjang\n";
+        out << "3. Hapus barang        - Hapus satu baris keranjang\n";
+        out << "4. Undo                - Batalkan operasi keranjang terakhir\n";
+        out << "5. Atur diskon         - Set diskon 0 sampai 100 persen\n";
+        out << "6. Lihat struk         - Tampilkan struk keranjang saat ini\n";
+        out << "7. Checkout            - Masukkan struk ke antrian\n";
+        out << "8. Layani antrian      - Keluarkan struk paling lama\n";
+        out << "0. Keluar              - Akhiri aplikasi\n";
+        out << "bantuan                - Tampilkan bantuan ini\n";
+    }
+
     static int parse(const std::string& s) {
         std::string text = trim(s);
         if (text.empty()) return INT_MIN;
@@ -75,6 +96,10 @@ public:
             out << "1. Lihat katalog\n2. Tambah barang ke keranjang\n3. Hapus barang dari keranjang\n";
             out << "4. Undo\n5. Atur diskon\n6. Lihat struk\n7. Checkout\n8. Layani antrian\n0. Keluar\n";
             if (!ask(in, out, "Pilih: ", line)) return;
+            if (toLower(trim(line)) == "bantuan") {
+                showHelp(out);
+                continue;
+            }
             try {
                 int pilihan = parse(line);
                 if (pilihan == 1) {
