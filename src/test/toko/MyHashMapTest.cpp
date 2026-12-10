@@ -25,3 +25,15 @@ TEST(MyHashMapTest, testKunciTidakAda) {
     toko::testkit::assertTrue(!m.get("x").has_value(), "x seharusnya tidak ada");
     toko::testkit::assertTrue(!m.containsKey("x"), "x seharusnya tidak ada");
 }
+
+TEST(MyHashMapTest, testRemoveTengahRantai) {
+    MyHashMap<int, std::string> m;
+    m.put(0, "nol");
+    m.put(4, "empat");
+    m.put(8, "delapan");
+
+    toko::testkit::assertEquals("empat", *m.remove(4));
+    toko::testkit::assertTrue(m.get(8).has_value(), "kunci 8 harus tetap ada");
+    toko::testkit::assertTrue(m.get(0).has_value(), "kunci 0 di ujung rantai tidak boleh terputus");
+    toko::testkit::assertEquals("nol", *m.get(0));
+}
