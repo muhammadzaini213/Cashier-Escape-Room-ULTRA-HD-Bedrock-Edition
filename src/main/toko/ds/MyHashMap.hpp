@@ -43,19 +43,44 @@ public:
     MyHashMap& operator=(const MyHashMap&) = delete;
 
     std::optional<V> put(const K& key, const V& value) {
-        auto i = index(key, table.size());
-        for (Node* n = table.at(static_cast<std::size_t>(i)); n != nullptr; n = n->next) {
-            if (n->key == key) {
-                V old = n->value;
-                n->value = value;
-                return old;
-            }
+    auto i = index(key, table.size());
+    for (Node* n = table.at(static_cast<std::size_t>(i)); n != nullptr; n = n->next) {
+        if (n->key == key) {
+            V old = n->value;
+            n->value = value;
+            return old;
         }
-        table.at(static_cast<std::size_t>(i)) = new Node(key, value, table.at(static_cast<std::size_t>(i)));
-        ++sz;
-        if (sz > table.size() * 3 / 4) resize();
-        return value;
     }
+    table.at(static_cast<std::size_t>(i)) = new Node(key, value, table.at(static_cast<std::size_t>(i)));
+    ++sz;
+    if (sz > table.size() * 3 / 4) resize();
+    return value;
+}
+
+    std::optional<V> remove(const K& key) {
+    auto i = index(key, table.size());
+    Node* prev = nullptr;
+
+    for (Node* n = table.at(static_cast<std::size_t>(i));
+         n != nullptr;
+         prev = n, n = n->next) {
+
+        if (n->key == key) {
+            if (prev == nullptr) {
+                table.at(static_cast<std::size_t>(i)) = n->next;
+            } else {
+                prev->next = n->next;
+            }
+
+            std::optional<V> old = n->value;
+            delete n;
+            --sz;
+            return old;
+        }
+    }
+
+    return std::nullopt;
+}
 
     void resize() {
         std::vector<Node*> bigger(table.size() * 2, nullptr);
@@ -73,21 +98,6 @@ public:
         auto i = index(key, table.size());
         for (Node* n = table.at(static_cast<std::size_t>(i)); n != nullptr; n = n->next) {
             if (n->key == key) return n->value;
-        }
-        return std::nullopt;
-    }
-
-    std::optional<V> remove(const K& key) {
-        auto i = index(key, table.size());
-        Node* prev = nullptr;
-        for (Node* n = table.at(static_cast<std::size_t>(i)); n != nullptr; prev = n, n = n->next) {
-            if (n->key == key) {
-                if (prev == nullptr) table.at(static_cast<std::size_t>(i)) = n->next;
-                else prev->next = nullptr;
-                std::optional<V> old = n->value;
-                delete n;
-                return old;
-            }
         }
         return std::nullopt;
     }
@@ -130,7 +140,7 @@ public:
         return out;
     }
 
-    bool isEmpty() const { return table.empty(); }
+    bool isEmpty() const { return sz == 0; }
 
     int loadPercent() const {
         return static_cast<int>(sz / table.size() * 100);
