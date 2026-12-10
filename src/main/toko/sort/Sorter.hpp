@@ -47,7 +47,7 @@ public:
     static void selectionSort(std::vector<T>& a, Cmp c) {
         for (std::size_t i = 0; i + 1 < a.size(); ++i) {
             std::size_t min = i;
-            for (std::size_t j = i + 1; j + 1 < a.size(); ++j) {
+            for (std::size_t j = i + 1; j < a.size(); ++j) {
                 if (c(a[j], a[min]) < 0) min = j;
             }
             swap(a, i, min);
