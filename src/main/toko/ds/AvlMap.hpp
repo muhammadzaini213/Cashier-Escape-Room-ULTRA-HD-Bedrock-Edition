@@ -189,7 +189,7 @@ public:
     std::optional<K> minKey() const {
         if (root == nullptr) return std::nullopt;
         Node* n = root;
-        while (n->right != nullptr) n = n->right;
+        while (n->left != nullptr) n = n->left;
         return n->key;
     }
 
