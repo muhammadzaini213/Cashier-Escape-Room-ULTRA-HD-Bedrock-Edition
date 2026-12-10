@@ -27,8 +27,9 @@ public:
     explicit Cart(const Catalog& c) : catalog(&c) {}
 
     void add(const std::string& sku, int qty) {
-        if (qty <= 0) throw std::invalid_argument("qty harus positif");
+        if (qty < 0) throw std::invalid_argument("qty tidak boleh negatif");
         catalog->find(sku);
+        if (qty == 0) return;
         auto cur = lines.get(sku);
         lines.put(sku, (cur ? *cur : 0) + qty);
         history.push(Op(sku, qty));
