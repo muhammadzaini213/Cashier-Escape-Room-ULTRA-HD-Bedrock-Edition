@@ -29,7 +29,7 @@ public:
 
     std::size_t size() const { return items.size(); }
 
-    bool isEmpty() const { return items.size() == 0; }
+    bool isEmpty() const { return items.isEmpty(); }
 
     /** Barang diurutkan menaik berdasarkan harga, lalu SKU. */
     std::vector<Item> sortedByPrice() const {
