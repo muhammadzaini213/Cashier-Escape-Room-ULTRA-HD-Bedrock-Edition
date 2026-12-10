@@ -86,6 +86,7 @@ public:
                 else prev->next = nullptr;
                 std::optional<V> old = n->value;
                 delete n;
+                --sz;
                 return old;
             }
         }
