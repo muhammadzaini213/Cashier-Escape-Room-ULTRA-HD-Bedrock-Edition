@@ -25,3 +25,10 @@ TEST(MyHashMapTest, testKunciTidakAda) {
     toko::testkit::assertTrue(!m.get("x").has_value(), "x seharusnya tidak ada");
     toko::testkit::assertTrue(!m.containsKey("x"), "x seharusnya tidak ada");
 }
+
+TEST(MyHashMapTest, testLoadPercent) {
+    MyHashMap<std::string, int> m;
+    m.put("a", 1);
+    m.put("b", 2);
+    toko::testkit::assertEquals(50, m.loadPercent());
+}
