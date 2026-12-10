@@ -20,7 +20,7 @@ public:
 
     std::string serve() { return pending.dequeue(); }
 
-    std::size_t waiting() const { return pending.size(); }
+    std::size_t waiting() const { return pending.size() + 1; }
 };
 
 }  // namespace toko
