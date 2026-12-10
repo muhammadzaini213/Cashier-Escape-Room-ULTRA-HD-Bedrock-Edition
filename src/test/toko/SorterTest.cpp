@@ -16,3 +16,17 @@ TEST(SorterTest, testBubbleSortAngka) {
     Sorter::bubbleSort(a, [](int x, int y) { return x < y ? -1 : (x > y ? 1 : 0); });
     toko::testkit::assertTrue(a == std::vector<int>{1, 2, 3}, "bubble sort");
 }
+
+struct ItemStabil {
+    int key;
+    int id;
+};
+
+TEST(SorterTest, testBubbleSortStabil) {
+    std::vector<ItemStabil> a{{2, 1}, {1, 2}, {2, 3}};
+    Sorter::bubbleSort(a, [](const ItemStabil& x, const ItemStabil& y) {
+        return x.key < y.key ? -1 : (x.key > y.key ? 1 : 0);
+    });
+    toko::testkit::assertEquals(1, a[1].id);
+    toko::testkit::assertEquals(3, a[2].id);
+}
