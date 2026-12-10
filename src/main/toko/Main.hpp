@@ -73,8 +73,10 @@ public:
             out << "\n=== KASIR TOKO ===\n";
             out << "Keranjang: " << cart.linesMap().size() << " baris | Antrian: " << orders.waiting() << "\n";
             out << "1. Lihat katalog\n2. Tambah barang ke keranjang\n3. Hapus barang dari keranjang\n";
-            out << "4. Undo\n5. Atur diskon\n6. Lihat struk\n7. Checkout\n8. Layani antrian\n0. Keluar\n";
+            out << "4. Undo\n5. Atur diskon\n6. Lihat struk\n7. Checkout\n8. Layani antrian\n0. Keluar / q. Keluar\n";
             if (!ask(in, out, "Pilih: ", line)) return;
+            const std::string perintah = trim(line);
+            if (perintah == "q" || perintah == "Q") return;
             try {
                 int pilihan = parse(line);
                 if (pilihan == 1) {
