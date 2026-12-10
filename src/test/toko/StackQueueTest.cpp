@@ -29,3 +29,13 @@ TEST(StackQueueTest, testQueueFifo) {
     toko::testkit::assertEquals("a", q.dequeue());
     toko::testkit::assertEquals("b", q.dequeue());
 }
+
+TEST(StackQueueTest, testEnqueueAll) {
+    toko::ds::MyQueue<int> q;
+    q.enqueueAll({1, 2, 3});
+
+    toko::testkit::assertEquals(3, q.size());
+    toko::testkit::assertEquals(1, q.dequeue());
+    toko::testkit::assertEquals(2, q.dequeue());
+    toko::testkit::assertEquals(3, q.dequeue());
+}
