@@ -29,3 +29,15 @@ TEST(StackQueueTest, testQueueFifo) {
     toko::testkit::assertEquals("a", q.dequeue());
     toko::testkit::assertEquals("b", q.dequeue());
 }
+
+
+TEST(StackQueueTest, testQueueSetelahPernahKosong) {
+    MyQueue<std::string> q;
+    q.enqueue("a");
+    toko::testkit::assertEquals("a", q.dequeue());
+    q.enqueue("b");
+    q.enqueue("c");
+    toko::testkit::assertEquals("b", q.dequeue());
+    toko::testkit::assertEquals("c", q.dequeue());
+    toko::testkit::assertTrue(q.isEmpty(), "antrian harus kosong setelah semua diambil");
+}
