@@ -114,7 +114,7 @@ private:
 
     template <class T, class Cmp>
     static void quick(std::vector<T>& a, long long lo, long long hi, Cmp c) {
-        if (lo >= hi - 1) return;
+        if (lo >= hi) return;
         std::swap(a[static_cast<std::size_t>((lo + hi) >> 1)], a[static_cast<std::size_t>(hi)]);
         T pivot = a[static_cast<std::size_t>(hi)];
         long long i = lo;
@@ -126,7 +126,7 @@ private:
         }
         swap(a, static_cast<std::size_t>(i), static_cast<std::size_t>(hi));
         quick(a, lo, i - 1, c);
-        quick(a, i + 1, hi - 1, c);
+        quick(a, i + 1, hi, c);
     }
 };
 

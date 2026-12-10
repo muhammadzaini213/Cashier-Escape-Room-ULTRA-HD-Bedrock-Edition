@@ -16,3 +16,9 @@ TEST(SorterTest, testBubbleSortAngka) {
     Sorter::bubbleSort(a, [](int x, int y) { return x < y ? -1 : (x > y ? 1 : 0); });
     toko::testkit::assertTrue(a == std::vector<int>{1, 2, 3}, "bubble sort");
 }
+
+TEST(SorterTest, testQuickSortDuaElemen) {
+    std::vector<int> a{2, 1};
+    Sorter::quickSort(a, [](int x, int y) { return x < y ? -1 : (x > y ? 1 : 0); });
+    toko::testkit::assertTrue(a == std::vector<int>{1, 2}, "quick sort dua elemen");
+}
