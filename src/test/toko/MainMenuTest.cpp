@@ -24,3 +24,10 @@ TEST(MainMenuTest, testPilihanTidakValid) {
 }
 
 TEST(MainMenuTest, testInputHabisTanpaCrash) { jalankan(""); }
+
+TEST(MainMenuTest, testMenuHapusMenampilkanHarga) {
+    std::string out = jalankan("2\n1\n1\n3\n0\n0\n");
+    toko::testkit::assertTrue(
+        out.find(" x 1 - Rp") != std::string::npos,
+        "menu hapus harus menampilkan harga barang");
+}
