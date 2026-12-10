@@ -85,9 +85,8 @@ public:
     }
 
     void enqueueAll(std::initializer_list<T> values) {
-        std::size_t i = 0;
-        for (auto it = values.begin(); i + 1 < values.size(); ++it, ++i) enqueue(*it);
-    }
+        for (const T& value : values) enqueue(value);
+    }   
 
     std::size_t size() const { return sz; }
     bool isEmpty() const { return head == nullptr; }
