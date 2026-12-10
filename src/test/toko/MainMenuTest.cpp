@@ -24,3 +24,10 @@ TEST(MainMenuTest, testPilihanTidakValid) {
 }
 
 TEST(MainMenuTest, testInputHabisTanpaCrash) { jalankan(""); }
+
+TEST(MainMenuTest, testQKeluar) {
+    std::string out = jalankan("q\n");
+    toko::testkit::assertTrue(
+        out.find("Pilihan tidak valid.") == std::string::npos,
+        "q seharusnya keluar, bukan pilihan tidak valid");
+}
