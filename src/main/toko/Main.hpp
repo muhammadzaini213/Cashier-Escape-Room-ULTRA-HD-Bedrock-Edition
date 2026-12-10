@@ -103,7 +103,8 @@ public:
                     }
                     for (std::size_t i = 0; i < skus.size(); ++i) {
                         out << (i + 1) << ". " << catalog.find(skus[i]).name << " x "
-                            << *cart.linesMap().get(skus[i]) << "\n";
+                            << *cart.linesMap().get(skus[i]) << " - "
+                            << Money::format(catalog.find(skus[i]).price) << "\n";
                     }
                     std::string n;
                     if (!ask(in, out, "Nomor baris (0 batal): ", n)) return;
