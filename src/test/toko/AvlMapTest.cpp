@@ -19,3 +19,13 @@ TEST(AvlMapTest, testRemove) {
     toko::testkit::assertEquals(4, m.size());
     toko::testkit::assertTrue(m.keys() == std::vector<int>{1, 2, 4, 5}, "keys setelah hapus");
 }
+
+TEST(AvlMapTest, testOverwriteTidakMenambahSize) {
+    AvlMap<std::string, int> m;
+    m.put("A1", 2);
+    m.put("B2", 1);
+    m.put("A1", 5);
+    toko::testkit::assertEquals(2, m.size());
+    toko::testkit::assertEquals(5, *m.get("A1"));
+    toko::testkit::assertEquals(1, *m.get("B2"));
+}
