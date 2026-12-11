@@ -45,7 +45,7 @@ public:
         Op op = history.pop();
         auto cur = lines.get(op.sku);
         int now = (cur ? *cur : 0) - op.delta;
-        if (now < 0) lines.remove(op.sku);
+        if (now <= 0) lines.remove(op.sku);
         else lines.put(op.sku, now);
         return true;
     }
