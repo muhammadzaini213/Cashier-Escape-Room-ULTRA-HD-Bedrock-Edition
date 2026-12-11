@@ -22,3 +22,25 @@ TEST(CartTest, testUndoTambah) {
     cart.undo();
     toko::testkit::assertEquals(0LL, cart.subtotal());
 }
+TEST(CartTest, testUndoMengembalikanDiskonSebelumnya) {
+    toko::Catalog c;
+    c.add(toko::Item("A1", "Beras", 68000, 5));
+    toko::Cart cart(c);
+    cart.add("A1", 2);
+    cart.setDiscountPercent(10);
+    toko::testkit::assertEquals(122400LL, cart.total());
+    cart.undo();
+    toko::testkit::assertEquals(136000LL, cart.total());
+}
+
+TEST(CartTest, testUndoDiskonTidakMenghapusBarang) {
+    toko::Catalog c;
+    c.add(toko::Item("A1", "Beras", 68000, 5));
+    toko::Cart cart(c);
+    cart.add("A1", 2);
+    cart.setDiscountPercent(10);
+    cart.undo();
+    toko::testkit::assertEquals(136000LL, cart.subtotal());
+    cart.undo();
+    toko::testkit::assertEquals(0LL, cart.subtotal());
+}
