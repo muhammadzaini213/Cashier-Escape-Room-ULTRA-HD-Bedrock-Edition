@@ -25,3 +25,16 @@ TEST(MyHashMapTest, testKunciTidakAda) {
     toko::testkit::assertTrue(!m.get("x").has_value(), "x seharusnya tidak ada");
     toko::testkit::assertTrue(!m.containsKey("x"), "x seharusnya tidak ada");
 }
+
+TEST(MyHashMapTest, testKeysSortedMengikutiComparator) {
+    MyHashMap<std::string, int> m;
+    m.put("c", 3);
+    m.put("a", 1);
+    m.put("b", 2);
+    auto asc = m.keysSorted([](const std::string& x, const std::string& y) { return x < y; });
+    toko::testkit::assertTrue(asc == std::vector<std::string>{"a", "b", "c"},
+                              "keysSorted harus urut menaik sesuai comparator");
+    auto desc = m.keysSorted([](const std::string& x, const std::string& y) { return x > y; });
+    toko::testkit::assertTrue(desc == std::vector<std::string>{"c", "b", "a"},
+                              "keysSorted harus urut menurun sesuai comparator");
+}
