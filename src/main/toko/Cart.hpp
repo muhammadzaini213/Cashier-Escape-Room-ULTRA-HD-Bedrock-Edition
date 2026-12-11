@@ -15,7 +15,10 @@ class Cart {
     struct Op {
         std::string sku;
         int delta;
+        bool isDiscount = false;
+        int previousDiscount = 0;
         Op(std::string s, int d) : sku(std::move(s)), delta(d) {}
+        explicit Op(int prevDiscount) : delta(0), isDiscount(true), previousDiscount(prevDiscount) {}
     };
 
     const Catalog* catalog;
@@ -43,6 +46,10 @@ public:
     /** Membatalkan operasi terakhir; false jika tidak ada riwayat. */
     bool undo() {
         Op op = history.pop();
+        if (op.isDiscount) {
+            discountPercent = op.previousDiscount;
+            return true;
+        }
         auto cur = lines.get(op.sku);
         int now = (cur ? *cur : 0) - op.delta;
         if (now < 0) lines.remove(op.sku);
@@ -52,6 +59,7 @@ public:
 
     void setDiscountPercent(int pct) {
         if (pct < 0 || pct > 100) throw std::invalid_argument("diskon 0..100");
+            history.push(Op(discountPercent));
         discountPercent = pct;
     }
 
